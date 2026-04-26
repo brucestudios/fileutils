@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fileutils"
+version = "1.0.0"
+description = "A comprehensive Python library for file operations with intuitive interfaces, robust error handling, and extensive format support."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Bruce Studios", email = "bruce@example.com"}
+]
+keywords = ["file", "operations", "utility", "json", "csv", "yaml", "toml", "xml", "archive", "sync"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Filesystems",
+]
+
+[project.urls]
+Homepage = "https://github.com/brucestudios/fileutils"
+Documentation = "https://github.com/brucestudios/fileutils#readme"
+Repository = "https://github.com/brucestudios/fileutils"
+Issues = "https://github.com/brucestudios/fileutils/issues"
+
+[project.scripts]
+fileutils = "fileutils.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["fileutils"]
+include = ["fileutils*"]
+
+[tool.setuptools.package-data]
+fileutils = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.py$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+select = ["E", "F", "W", "C90"]
+ignore = []
+extend-ignore = []
+per-file-ignores = {}
